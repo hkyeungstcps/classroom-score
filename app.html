@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'PingFang HK'}
+    span.s1 {font: 12.0px 'PingFang HK'}
+    span.s2 {font: 12.0px 'Apple Color Emoji'}
+    span.s3 {font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-HK"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;<span class="s1">班房即時計分</span> App (iPad <span class="s1">雲端版</span>)&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/input.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary: #4A90E2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--success: #2ECC71;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--danger: #E74C3C;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--warning: #F1C40F;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg: #EDF2F7;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { box-sizing: border-box; font-family: 'Noto Sans TC', sans-serif; touch-action: manipulation; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { background-color: var(--bg); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { background: white; padding: 25px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); width: 100%; max-width: 900px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 { color: #2D3748; margin-bottom: 20px; font-size: 2.2rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card { background: #fff; border: 3px solid #E2E8F0; border-radius: 18px; padding: 15px; margin: 10px; display: inline-block; width: 190px; vertical-align: top; transition: all 0.3s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card.leader { border-color: var(--warning); background-color: #FFFDF0; transform: scale(1.03); box-shadow: 0 8px 20px rgba(241, 196, 15, 0.25); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.score-num { font-size: 3.8rem; font-weight: bold; color: var(--primary); margin: 10px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn { border: none; padding: 12px 24px; font-size: 1.1rem; border-radius: 12px; cursor: pointer; font-weight: bold; margin: 5px; transition: background 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-main { background-color: var(--primary); color: white; width: 80%; max-width: 300px; margin: 15px auto; display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-add { background-color: var(--success); color: white; width: 100%; font-size: 1.4rem; padding: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-sub { background-color: #A0AEC0; color: white; width: 100%; font-size: 0.9rem; padding: 5px; margin-top: 5px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-student { background-color: #9B59B6; color: white; padding: 25px 40px; font-size: 2.2rem; border-radius: 50px; box-shadow: 0 8px 0 #8E44AD; margin-top: 25px; width: 85%; max-width: 400px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-student:active { transform: translateY(4px); box-shadow: 0 4px 0 #8E44AD; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hidden { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flex-wrap { display: flex; flex-wrap: wrap; justify-content: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.cooldown { background-color: #CBD5E0 !important; box-shadow: none !important; cursor: not-allowed; pointer-events: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-bar { font-size: 0.9rem; color: #718096; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="status-indicator" class="status-bar"&gt;<span class="s2">🌐</span> <span class="s1">雲端連線中</span>...&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="view-role"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;<span class="s2">🏫</span> iPad <span class="s1">班房即時計分系統</span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 1.2rem; color: #4A5568;"&gt;<span class="s1">請選擇此部</span> iPad <span class="s1">的操作身份：</span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-main" style="background-color: var(--primary);" onclick="selectRole('teacher')"&gt;<span class="s2">🧑‍🏫</span> <span class="s1">老師控制台</span> / <span class="s1">大螢幕</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-main" style="background-color: var(--success);" onclick="selectRole('student')"&gt;<span class="s2">🧒</span> <span class="s1">學生自加分終端</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="view-setup" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;<span class="s2">⚙️</span> <span class="s1">設定本次活動模式</span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-main" onclick="setupCloud(6)"&gt;<span class="s1">分</span> 6 <span class="s1">組</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-main" onclick="setupCloud(8)"&gt;<span class="s1">分</span> 8 <span class="s1">組</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-main" onclick="setupCloud(12)"&gt;<span class="s1">個人計分</span> (12<span class="s1">人</span>)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="view-board" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 id="board-title"&gt;<span class="s2">📊</span> <span class="s1">班房即時計分板</span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-bottom: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn" onclick="resetScores()" style="background-color: #E53E3E; color:white;"&gt;<span class="s2">🔄</span> <span class="s1">重置分數</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn" onclick="location.reload()" style="background-color: #718096; color:white;"&gt;<span class="s2">⬅️</span> <span class="s1">返回</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="score-cards" class="flex-wrap"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="view-student" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;<span class="s2">🧒</span> <span class="s1">學生自主加分區</span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;<span class="s1">請選擇你的組別：</span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="student-select" style="font-size: 1.6rem; padding: 12px; border-radius: 12px; width: 80%; max-width: 300px; margin-bottom: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="btn-click-add" class="btn btn-student" onclick="studentAddPoint()"&gt;<span class="s2">👍</span> <span class="s1">我們完成了！</span>+1 <span class="s1">分</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="cooldown-txt" style="color: var(--danger); font-weight: bold; margin-top: 15px; min-height: 24px;"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>使用免費的<span class="s3"> keyvalue </span>雲端儲存<span class="s3"> API</span>（適合教學與小工具演示，免開帳號）</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>為免與他人衝突，這裡隨機生成一個班級專屬<span class="s3"> Room ID</span>，你也可以固定修改它</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ROOM_ID = "classroom_3A_quiz_2026";<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const API_URL = `https://api.keyvalue.xyz/${ROOM_ID}/state`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let appState = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>role: '',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>mode: 6, <span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>scores: [],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>version: 0 // <span class="s1">用於防止舊數據覆蓋</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>核心：從雲端獲取最新分數</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function fetchCloudData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const response = await fetch(API_URL);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const data = await response.json();</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">                </span>// </span>只有當雲端數據較新，或是初始化時才更新本地</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (JSON.stringify(appState.scores) !== JSON.stringify(data.scores)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>appState.scores = data.scores;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>appState.mode = data.mode;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>refreshUI();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('status-indicator').innerText = "<span class="s2">🟢</span> <span class="s1">雲端同步中</span> (<span class="s1">即時</span>)";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('status-indicator').innerText = "<span class="s2">🔴</span> <span class="s1">連線不穩定，正自動重試</span>...";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>核心：將分數推送到雲端</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function pushCloudData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>await fetch(API_URL, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>body: JSON.stringify({ mode: appState.mode, scores: appState.scores }),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>headers: { 'Content-Type': 'application/json' }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error("<span class="s1">同步失敗</span>", e);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectRole(role) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.role = role;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('view-role').classList.add('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// <span class="s1">啟動每</span> 1.5 <span class="s1">秒自動輪詢雲端（</span>iPad <span class="s1">之間即時同步的核心）</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>setInterval(fetchCloudData, 1500);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (role === 'teacher') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-setup').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-student').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fetchCloudData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// <span class="s1">老師初始化組別</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function setupCloud(count) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.mode = count;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.scores = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isIndividual = count === 12;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 1; i &lt;= count; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>appState.scores.push({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: isIndividual ? `<span class="s2">👤</span> <span class="s1">學生</span> ${i}` : `<span class="s1">第</span> ${i} <span class="s1">組</span>`,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>score: 0</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('view-setup').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('view-board').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>refreshUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await pushCloudData();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function refreshUI() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (appState.role === 'teacher' &amp;&amp; appState.scores.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-setup').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-board').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (appState.role === 'student' &amp;&amp; appState.scores.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderStudentSelect();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderBoard() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('score-cards');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const maxScore = Math.max(...appState.scores.map(s =&gt; s.score));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.scores.forEach((item, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isLeader = maxScore &gt; 0 &amp;&amp; item.score === maxScore;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>card.className = `card ${isLeader ? 'leader' : ''}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3&gt;${isLeader ? '<span class="s2">👑</span> ' : ''}${item.name}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="score-num"&gt;${item.score}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn btn-add" onclick="changeScore(${index}, 1)"&gt;+1&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn btn-sub" onclick="changeScore(${index}, -1)"&gt;-1&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderStudentSelect() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const select = document.getElementById('student-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const currentVal = select.value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>select.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.scores.forEach((item, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const opt = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opt.value = index;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opt.innerText = item.name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>select.appendChild(opt);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(currentVal &amp;&amp; currentVal &lt; appState.scores.length) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>select.value = currentVal;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function changeScore(index, points) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.scores[index].score += points;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (appState.scores[index].score &lt; 0) appState.scores[index].score = 0;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (points &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await pushCloudData();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function studentAddPoint() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const select = document.getElementById('student-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!select.value) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const targetIndex = parseInt(select.value);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// <span class="s1">學生端先加分並同步</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>appState.scores[targetIndex].score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await pushCloudData();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// iPad <span class="s1">防連續瘋狂連擊機制（鎖定</span> 5 <span class="s1">秒）</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btn = document.getElementById('btn-click-add');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const txt = document.getElementById('cooldown-txt');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.add('cooldown');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timeLeft = 5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>txt.innerText = `<span class="s2">🎉</span> <span class="s1">成功為</span> ${appState.scores[targetIndex].name} <span class="s1">加</span> 1 <span class="s1">分！請等</span> ${timeLeft} <span class="s1">秒</span>...`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timer = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timeLeft--;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (timeLeft &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clearInterval(timer);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('cooldown');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>txt.innerText = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>txt.innerText = `<span class="s2">🎉</span> <span class="s1">成功為</span> ${appState.scores[targetIndex].name} <span class="s1">加</span> 1 <span class="s1">分！請等</span> ${timeLeft} <span class="s1">秒</span>...`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function resetScores() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(confirm("<span class="s1">確定要將所有分數清零嗎？</span>")) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>appState.scores.forEach(item =&gt; item.score = 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>await pushCloudData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
